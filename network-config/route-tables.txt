@@ -1,0 +1,41 @@
+ROUTE TABLE CONFIGURATION
+=========================
+
+PUBLIC ROUTE TABLE
+------------------
+Route Table ID:  rtb-02e91c4aaa22c351a
+Name:            public-rt
+VPC:             vpc-0bf2cbef40f848612
+
+Routes:
+  Destination      | Target                    | Status
+  10.0.0.0/16      | local                     | active
+  0.0.0.0/0        | igw-00acff96b4769d667     | active
+
+Associated Subnets:
+  subnet-0ca407a4b0bb5a224  (public-subnet-1a)   rtbassoc-07c6ad60ebd81f559
+  subnet-0c3b098bdd986a620  (public-subnet-1b)   rtbassoc-0f3802b4a319a45b7
+  subnet-0c9598c39284ed1d5  (public-subnet-1c)   rtbassoc-0e9954bdf9f0313a3
+
+
+PRIVATE ROUTE TABLE
+-------------------
+Route Table ID:  rtb-0c1ecb4a179041b79
+Name:            private-rt
+VPC:             vpc-0bf2cbef40f848612
+
+Routes:
+  Destination      | Target   | Status
+  10.0.0.0/16      | local    | active
+
+Associated Subnets:
+  subnet-0747638db7ecc4825  (private-subnet-1a)  rtbassoc-027a5bd1cff194ad3
+  subnet-0e344b9e17c55feb9  (private-subnet-1b)  rtbassoc-03c3b2e31a5f0369d
+  subnet-0b2aca948d37cdac9  (private-subnet-1c)  rtbassoc-04667ab6e7a36809c
+
+NOTES
+-----
+- Public route table routes all internet-bound traffic (0.0.0.0/0) through the IGW
+- Private route table has NO route to the IGW — instances in private subnets cannot
+  initiate or receive connections from the internet
+- Both tables include a local route for intra-VPC communication (10.0.0.0/16)

@@ -1,0 +1,14 @@
+VPC CONFIGURATION
+=================
+
+VPC ID:       vpc-0bf2cbef40f848612
+Name:         bootcamp-vpc
+CIDR Block:   10.0.0.0/16
+Region:       eu-central-1
+DNS Hostnames: Enabled
+
+Internet Gateway
+----------------
+IGW ID:  igw-00acff96b4769d667
+Name:    bootcamp-igw
+Status:  Attached to vpc-0bf2cbef40f848612
