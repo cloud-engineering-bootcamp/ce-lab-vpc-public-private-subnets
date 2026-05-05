@@ -274,18 +274,23 @@ Answer these in your README:
 
 1. **Why use 10.0.0.0/16 instead of 10.0.0.0/24?**
    - Hint: Think about future growth
+  By using /16, we acquire about 65k IPs. This means that there is more room to scale for a bit setup compared to /24, which only has about 256 IPs. 
 
 2. **What's the difference between public and private subnets?**
    - Hint: Route tables!
+   The difference between public and private subnets is determined by their route tables. A public subnet has a route to an Internet Gateway (IGW), allowing resources to access the internet. A private subnet does not have this route, so its resources can only communicate within the VPC unless a NAT Gateway is configured for outbound internet access.
 
 3. **Why deploy across multiple Availability Zones?**
    - Hint: What if one data center fails?
+   This improves performance and promotes high availability. If one AZ fails, the other/s will still be available to take the traffic load. 
 
 4. **How many usable IP addresses are in 10.0.1.0/24?**
    - Hint: AWS reserves 5 IPs
+   251 IPs
 
 5. **Could you add more subnets later without changing the VPC?**
    - Hint: Look at your reserved IP space
+   Yes. You can create additional subnets later as long as their CIDR ranges fit within the VPC’s CIDR block and do not overlap with existing subnets.
 
 ## Bonus Challenges
 

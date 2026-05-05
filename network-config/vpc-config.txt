@@ -1,0 +1,10 @@
+VPC Name: bootcamp-vpc
+VPC ID: vpc-04dec0bf20b866903
+CIDR Block: 10.0.0.0/16
+
+Internet Gateway:
+  Name: bootcamp-igw
+  IGW ID: igw-0e389206e20de7d0d
+  Attached to VPC: vpc-04dec0bf20b866903
+
+DNS Hostnames: Enabled

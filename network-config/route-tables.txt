@@ -1,0 +1,24 @@
+Public Route Table:
+  Name: public-rt
+  Route Table ID: rtb-0873a0c91f52a297a
+
+  Routes:
+    - 10.0.0.0/16 → local
+    - 0.0.0.0/0 → igw-0e389206e20de7d0d
+
+  Associated Subnets:
+    - subnet-0ec9335ff8e977ba8 (public-subnet-1a)
+    - subnet-07414eeced49a074d (public-subnet-1b)
+
+--------------------------------------------------
+
+Private Route Table:
+  Name: private-rt
+  Route Table ID: rtb-0d2f0ad5957aa264d
+
+  Routes:
+    - 10.0.0.0/16 → local
+
+  Associated Subnets:
+    - subnet-02f7a3e2718d34a4c (private-subnet-1a)
+    - subnet-09452af183e58ffc3 (private-subnet-1b)
