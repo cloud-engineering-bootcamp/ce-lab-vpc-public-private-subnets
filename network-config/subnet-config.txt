@@ -1,0 +1,1 @@
+aws ec2 describe-subnets --filters "Name=vpc-id,Values=vpc-0b8b0160431d40e11" --output table

@@ -273,20 +273,15 @@ aws ec2 describe-route-tables --route-table-ids $PRIVATE_RT
 Answer these in your README:
 
 1. **Why use 10.0.0.0/16 instead of 10.0.0.0/24?**
-   - Hint: Think about future growth
-
+/16 gives 65,536 IPs and allows up to 256 subnets. /24 only gives 256 IPs and 1 subnet. Using /16 leaves room for future growth without recreating the VPC.
 2. **What's the difference between public and private subnets?**
-   - Hint: Route tables!
-
+Public subnets have a route table with 0.0.0.0/0 → Internet Gateway. Private subnets only have a local route. The route table defines if a subnet can reach the internet.
 3. **Why deploy across multiple Availability Zones?**
-   - Hint: What if one data center fails?
-
+If one AZ fails (power outage, disaster), the other AZ keeps the application running. This provides high availability.
 4. **How many usable IP addresses are in 10.0.1.0/24?**
-   - Hint: AWS reserves 5 IPs
-
+251 usable IPs. AWS reserves 5 IPs per subnet (network, router, DNS, future, broadcast).
 5. **Could you add more subnets later without changing the VPC?**
-   - Hint: Look at your reserved IP space
-
+Yes. The VPC (10.0.0.0/16) has reserved space: 10.0.3.0 - 10.0.10.255 and 10.0.13.0 - 10.0.255.255 are free for future subnets.
 ## Bonus Challenges
 
 **+5 points each:**
