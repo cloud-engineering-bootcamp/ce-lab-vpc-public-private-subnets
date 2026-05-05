@@ -1,0 +1,23 @@
+SUBNET CONFIGURATION
+====================
+
+PUBLIC SUBNETS (auto-assign public IP: enabled)
+------------------------------------------------
+Name              | Subnet ID                    | CIDR          | AZ             | Type
+public-subnet-1a  | subnet-0ca407a4b0bb5a224     | 10.0.1.0/24   | eu-central-1a  | Public
+public-subnet-1b  | subnet-0c3b098bdd986a620     | 10.0.2.0/24   | eu-central-1b  | Public
+public-subnet-1c  | subnet-0c9598c39284ed1d5     | 10.0.3.0/24   | eu-central-1c  | Public
+
+PRIVATE SUBNETS (no public IP assignment)
+-----------------------------------------
+Name               | Subnet ID                    | CIDR           | AZ             | Type
+private-subnet-1a  | subnet-0747638db7ecc4825     | 10.0.11.0/24   | eu-central-1a  | Private
+private-subnet-1b  | subnet-0e344b9e17c55feb9     | 10.0.12.0/24   | eu-central-1b  | Private
+private-subnet-1c  | subnet-0b2aca948d37cdac9     | 10.0.13.0/24   | eu-central-1c  | Private
+
+NOTES
+-----
+- Each /24 block provides 256 total IPs, 251 usable (AWS reserves 5 per subnet)
+- Public subnets span all 3 AZs for high availability
+- Private subnets mirror public subnet AZ layout
+- Reserved IP space: 10.0.4.0 - 10.0.10.255, 10.0.14.0 - 10.0.255.255
