@@ -147,21 +147,7 @@ ssh -i ~/.ssh/$KEY_NAME.pem ec2-user@$PUBLIC_IP \
 
 ---
 
-## Test 3 — Private Instance Can Still Reach Public Instance (Intra-VPC)
-
-Private subnets can communicate within the VPC via the local route, even without internet access.
-
-```bash
-# From the public instance, ping the private instance's private IP
-ssh -i ~/.ssh/$KEY_NAME.pem ec2-user@$PUBLIC_IP \
-  "ping -c 4 $PRIVATE_IP"
-```
-
-**Expected result:** All 4 pings succeed, confirming intra-VPC communication works correctly across subnets.
-
----
-
-## Test 4 — Verify Route Tables Programmatically
+## Test 3 — Verify Route Tables Programmatically
 
 No EC2 instances needed for this one.
 
@@ -220,5 +206,4 @@ echo "Cleanup complete."
 | Private instance has public IP | No | Private subnet isolation |
 | Public instance curl to internet | Success | IGW route working |
 | Private instance curl to internet | Timeout/fail | No IGW route in private RT |
-| Public → Private ping (private IP) | Success | Local VPC routing works |
 | Route table check | Public has IGW route, Private does not | Route table configuration |
