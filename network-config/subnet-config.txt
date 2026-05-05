@@ -1,0 +1,23 @@
+Public Subnets:
+  - Name: public-subnet-1a
+    Subnet ID: subnet-0ec9335ff8e977ba8
+    CIDR Block: 10.0.1.0/24
+    Availability Zone: us-east-1a
+    Auto-assign Public IP: Enabled
+
+  - Name: public-subnet-1b
+    Subnet ID: subnet-07414eeced49a074d
+    CIDR Block: 10.0.2.0/24
+    Availability Zone: us-east-1b
+    Auto-assign Public IP: Enabled
+
+Private Subnets:
+  - Name: private-subnet-1a
+    Subnet ID: subnet-02f7a3e2718d34a4c
+    CIDR Block: 10.0.11.0/24
+    Availability Zone: us-east-1a
+
+  - Name: private-subnet-1b
+    Subnet ID: subnet-09452af183e58ffc3
+    CIDR Block: 10.0.12.0/24
+    Availability Zone: us-east-1b
