@@ -1,0 +1,23 @@
+PUBLIC ROUTE TABLE
+
+Route Table ID:
+rtb-xxxxxxxx
+
+
+Routes:
+
+10.0.0.0/16     local
+
+0.0.0.0/0       igw-xxxxxxxx
+
+
+
+PRIVATE ROUTE TABLE
+
+Route Table ID:
+rtb-yyyyyyyy
+
+
+Routes:
+
+10.0.0.0/16     local

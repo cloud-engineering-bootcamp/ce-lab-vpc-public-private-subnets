@@ -1,0 +1,14 @@
+VPC Name:
+bootcamp-vpc
+
+VPC ID:
+vpc-065e6a8a7f4881cc6
+
+CIDR Block:
+10.0.0.0/16
+
+Region:
+eu-north-1
+
+DNS Hostnames:
+Enabled
