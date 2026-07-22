@@ -1,8 +1,8 @@
-# Lab M3.01 - Create VPC with Public and Private Subnets
+# Lab M3.01 - Create VPC with Public and Private Subnets 
 
 **Repository:** [https://github.com/cloud-engineering-bootcamp/ce-lab-vpc-public-private-subnets](https://github.com/cloud-engineering-bootcamp/ce-lab-vpc-public-private-subnets)
 
-**Activity Type:** Individual  
+**Activity Type:** Individual
 **Estimated Time:** 45-60 minutes
 
 ## Learning Objectives
@@ -16,6 +16,7 @@
 ## Your Task
 
 Build a production-ready VPC with proper subnet segmentation:
+
 1. Create VPC with 10.0.0.0/16 CIDR block
 2. Create 4 subnets across 2 Availability Zones (2 public, 2 private)
 3. Attach Internet Gateway to VPC
@@ -52,6 +53,7 @@ Create a **public** GitHub repository named `ce-lab-vpc-networking` containing:
 ### Required Files
 
 **1. README.md**
+
 - Your network design explanation
 - CIDR block planning document
 - Step-by-step process you followed
@@ -59,11 +61,13 @@ Create a **public** GitHub repository named `ce-lab-vpc-networking` containing:
 - Challenges and solutions
 
 **2. Network Configuration**
+
 - `vpc-config.txt` - VPC details
 - `subnet-config.txt` - All subnet configurations
 - `route-tables.txt` - Route table configurations
 
 **3. Screenshots** (in `screenshots/` folder)
+
 - VPC Dashboard showing your VPC
 - All 4 subnets
 - Internet Gateway attachment
@@ -72,10 +76,12 @@ Create a **public** GitHub repository named `ce-lab-vpc-networking` containing:
 - Resource map view
 
 **4. Validation Tests** (`validation/` folder)
+
 - `connectivity-test.md` - How you tested public/private connectivity
 - Test EC2 instance results (optional)
 
 ### Repository Structure
+
 ```
 ce-lab-vpc-networking/
 ├── README.md
@@ -108,6 +114,7 @@ ce-lab-vpc-networking/
 ### Part 1: Plan Your Network (10 min)
 
 **CIDR Planning:**
+
 ```
 VPC:              10.0.0.0/16 (65,536 IPs)
 
@@ -125,6 +132,7 @@ Reserved for future: 10.0.3.0-10.0.10.255, 10.0.13.0-10.0.255.255
 ### Part 2: Create VPC (5 min)
 
 **AWS Console:**
+
 1. Go to VPC Dashboard
 2. Create VPC
    - Name: `bootcamp-vpc`
@@ -133,6 +141,7 @@ Reserved for future: 10.0.3.0-10.0.10.255, 10.0.13.0-10.0.255.255
 3. Enable DNS hostnames (Actions → Edit DNS hostnames)
 
 **AWS CLI:**
+
 ```bash
 # Create VPC
 VPC_ID=$(aws ec2 create-vpc --cidr-block 10.0.0.0/16 \
@@ -162,6 +171,7 @@ aws ec2 attach-internet-gateway --vpc-id $VPC_ID --internet-gateway-id $IGW_ID
 ### Part 4: Create Subnets (15 min)
 
 **Public Subnet 1 (AZ-A):**
+
 ```bash
 PUBLIC_SUBNET_1=$(aws ec2 create-subnet \
   --vpc-id $VPC_ID \
@@ -175,6 +185,7 @@ aws ec2 modify-subnet-attribute --subnet-id $PUBLIC_SUBNET_1 --map-public-ip-on-
 ```
 
 **Public Subnet 2 (AZ-B):**
+
 ```bash
 PUBLIC_SUBNET_2=$(aws ec2 create-subnet \
   --vpc-id $VPC_ID \
@@ -187,6 +198,7 @@ aws ec2 modify-subnet-attribute --subnet-id $PUBLIC_SUBNET_2 --map-public-ip-on-
 ```
 
 **Private Subnet 1 (AZ-A):**
+
 ```bash
 PRIVATE_SUBNET_1=$(aws ec2 create-subnet \
   --vpc-id $VPC_ID \
@@ -197,6 +209,7 @@ PRIVATE_SUBNET_1=$(aws ec2 create-subnet \
 ```
 
 **Private Subnet 2 (AZ-B):**
+
 ```bash
 PRIVATE_SUBNET_2=$(aws ec2 create-subnet \
   --vpc-id $VPC_ID \
@@ -209,6 +222,7 @@ PRIVATE_SUBNET_2=$(aws ec2 create-subnet \
 ### Part 5: Create Route Tables (15 min)
 
 **Public Route Table:**
+
 ```bash
 # Create route table
 PUBLIC_RT=$(aws ec2 create-route-table \
@@ -225,6 +239,7 @@ aws ec2 associate-route-table --route-table-id $PUBLIC_RT --subnet-id $PUBLIC_SU
 ```
 
 **Private Route Table:**
+
 ```bash
 # Create route table
 PRIVATE_RT=$(aws ec2 create-route-table \
@@ -243,16 +258,17 @@ aws ec2 associate-route-table --route-table-id $PRIVATE_RT --subnet-id $PRIVATE_
 
 **Verification Checklist:**
 
-- [ ] VPC created with 10.0.0.0/16 CIDR
-- [ ] 4 subnets created (2 public, 2 private) across 2 AZs
-- [ ] Internet Gateway attached to VPC
-- [ ] Public route table has route to IGW (0.0.0.0/0 → igw-xxxxx)
-- [ ] Private route table has only local route (10.0.0.0/16 → local)
-- [ ] Public subnets associated with public route table
-- [ ] Private subnets associated with private route table
-- [ ] Auto-assign public IP enabled for public subnets
+- [X] VPC created with 10.0.0.0/16 CIDR
+- [X] 4 subnets created (2 public, 2 private) across 2 AZs
+- [X] Internet Gateway attached to VPC
+- [X] Public route table has route to IGW (0.0.0.0/0 → igw-xxxxx)
+- [X] Private route table has only local route (10.0.0.0/16 → local)
+- [X] Public subnets associated with public route table
+- [X] Private subnets associated with private route table
+- [X] Auto-assign public IP enabled for public subnets
 
 **View Route Tables:**
+
 ```bash
 # Public route table
 aws ec2 describe-route-tables --route-table-ids $PUBLIC_RT
@@ -273,23 +289,25 @@ aws ec2 describe-route-tables --route-table-ids $PRIVATE_RT
 Answer these in your README:
 
 1. **Why use 10.0.0.0/16 instead of 10.0.0.0/24?**
-   - Hint: Think about future growth
 
+   - `/16` provides more IP addresses, allowing future growth and additional subnets.
 2. **What's the difference between public and private subnets?**
-   - Hint: Route tables!
 
+   - Public subnets have a route to the Internet Gateway; private subnets do not.
 3. **Why deploy across multiple Availability Zones?**
-   - Hint: What if one data center fails?
 
+   - To improve availability. If one AZ fails, resources in another AZ keep running.
 4. **How many usable IP addresses are in 10.0.1.0/24?**
-   - Hint: AWS reserves 5 IPs
 
+   - `256 - 5 = 251` usable IP addresses in AWS.
 5. **Could you add more subnets later without changing the VPC?**
-   - Hint: Look at your reserved IP space
 
-## Bonus Challenges
+   - Yes, because the `/16` VPC has enough reserved IP space for future subnets.
+
+## Bonus Challenges: NA 
 
 **+5 points each:**
+
 - [ ] Create 6 subnets (3 AZs) instead of 4
 - [ ] Create a VPC flow log to capture network traffic
 - [ ] Set up a Network ACL with custom rules
@@ -298,16 +316,19 @@ Answer these in your README:
 ## Troubleshooting
 
 **Issue: Can't create subnet**
+
 - Check VPC CIDR doesn't overlap
 - Ensure subnet CIDR is within VPC CIDR
 - Verify Availability Zone exists in your region
 
 **Issue: Can't attach Internet Gateway**
+
 - Only 1 IGW per VPC allowed
 - Ensure IGW isn't already attached to another VPC
 - Check VPC ID is correct
 
 **Issue: Route not working**
+
 - Verify IGW is attached to VPC
 - Check route table associations
 - Ensure subnet is associated with correct route table

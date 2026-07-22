@@ -1,0 +1,41 @@
+hxxx@xx:~/Ironhack/Week3/LM3_01/ce-lab-vpc-public-private-subnets$ PUBLIC_SUBNET_1=$(aws ec2 create-subnet \
+  --vpc-id $VPC_ID \                                                        PUBLIC_SUBNET_1=$(aws ec2 create-subnet \
+  --vpc-id $VPC_ID \1.0/24 \
+  --cidr-block 10.0.1.0/24 \t-1a \
+  --availability-zone us-east-1a \pe=subnet,Tags=[{Key=Name,Value=public-subnet-1a}]' \
+  --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=public-subnet-1a}]' \
+  --query 'Subnet.SubnetId' --output text)
+# Enable auto-assign public IP
+# Enable auto-assign public IPe --subnet-id $PUBLIC_SUBNET_1 --map-public-ip-on-launch
+aws ec2 modify-subnet-attribute --subnet-id $PUBLIC_SUBNET_1 --map-public-ip-on-launch
+
+
+
+
+hxxx@xx:~/Ironhack/Week3/LM3_01/ce-lab-vpc-public-private-subnets$ PUBLIC_SUBNET_2=$(aws ec2 create-subnet \
+  --vpc-id $VPC_ID \
+  --cidr-block 10.0.2.0/24 \
+  --availability-zone us-east-1b \
+  --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=public-subnet-1b}]' \
+  --query 'Subnet.SubnetId' --output text)
+
+aws ec2 modify-subnet-attribute --subnet-id $PUBLIC_SUBNET_2 --map-public-ip-on-launch
+
+
+
+
+hxxx@xx:~/Ironhack/Week3/LM3_01/ce-lab-vpc-public-private-subnets$ PRIVATE_SUBNET_1=$(aws ec2 create-subnet \
+  --vpc-id $VPC_ID \
+  --cidr-block 10.0.11.0/24 \
+  --availability-zone us-east-1a \
+  --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=private-subnet-1a}]' \
+  --query 'Subnet.SubnetId' --output text)
+
+
+
+hxxx@xx:~/Ironhack/Week3/LM3_01/ce-lab-vpc-public-private-subnets$ PRIVATE_SUBNET_2=$(aws ec2 create-subnet \
+  --vpc-id $VPC_ID \
+  --cidr-block 10.0.12.0/24 \
+  --availability-zone us-east-1b \
+  --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=private-subnet-1b}]' \
+  --query 'Subnet.SubnetId' --output text)

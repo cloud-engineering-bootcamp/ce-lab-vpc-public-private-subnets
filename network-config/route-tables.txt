@@ -1,0 +1,47 @@
+hqxxx@xx:~/Ironhack/Week3/LM3_01/ce-lab-vpc-public-private-subnets$ # Create route table
+PUBLIC_RT=$(aws ec2 create-route-table \
+  --vpc-id $VPC_ID \
+  --tag-specifications 'ResourceType=route-table,Tags=[{Key=Name,Value=public-rt}]' \
+  --query 'RouteTable.RouteTableId' --output text)
+
+# Add route to IGW
+aws ec2 associate-route-table --route-table-id $PUBLIC_RT --subnet-id $PUBLIC_SUBNET_2gateway-id $IGW_ID
+{
+    "Return": true
+}
+{
+    "AssociationId": "rtbassoc-009f527fb6c38cac1",
+    "AssociationState": {
+        "State": "associated"
+    }
+}
+{
+    "AssociationId": "rtbassoc-08ff479a657179b72",
+    "AssociationState": {
+        "State": "associated"
+    }
+}
+
+
+
+hqxxx@xx:~/Ironhack/Week3/LM3_01/ce-lab-vpc-public-private-subnets$ # Create route table
+PRIVATE_RT=$(aws ec2 create-route-table \
+  --vpc-id $VPC_ID \
+  --tag-specifications 'ResourceType=route-table,Tags=[{Key=Name,Value=private-rt}]' \
+  --query 'RouteTable.RouteTableId' --output text)
+
+# No IGW route - keeps it private!
+
+aws ec2 associate-route-table --route-table-id $PRIVATE_RT --subnet-id $PRIVATE_SUBNET_2
+{
+    "AssociationId": "rtbassoc-09a364b310fbf9ee8",
+    "AssociationState": {
+        "State": "associated"
+    }
+}
+{
+    "AssociationId": "rtbassoc-0853a610f73c829e2",
+    "AssociationState": {
+        "State": "associated"
+    }
+}
