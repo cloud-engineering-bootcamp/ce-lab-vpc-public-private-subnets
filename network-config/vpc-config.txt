@@ -1,0 +1,26 @@
+hxxx@xx:~/Ironhack/Week3/LM3_01/ce-lab-vpc-public-private-subnets$ # Create VPC
+VPC_ID=$(aws ec2 create-vpc --cidr-block 10.0.0.0/16 \
+  --tag-specifications 'ResourceType=vpc,Tags=[{Key=Name,Value=bootcamp-vpc}]' \
+  --query 'Vpc.VpcId' --output text)
+
+echo "VPC ID: $VPC_ID"
+
+#Output 
+VPC ID: vpc-033aba08917c3865a
+
+
+
+hxxx@xx:~/Ironhack/Week3/LM3_01/ce-lab-vpc-public-private-subnets$ aws ec2 modify-vpc-attribute --vpc-id $VPC_ID --enable-dns-hostnames
+hxxx@xx:~/Ironhack/Week3/LM3_01/ce-lab-vpc-public-private-subnets$ # Create IGW
+IGW_ID=$(aws ec2 create-internet-gateway \                                  # Create IGW
+IGW_ID=$(aws ec2 create-internet-gateway \net-gateway,Tags=[{Key=Name,Value=bootcamp-igw}]' \
+  --tag-specifications 'ResourceType=internet-gateway,Tags=[{Key=Name,Value=bootcamp-igw}]' \
+  --query 'InternetGateway.InternetGatewayId' --output text)
+echo "IGW ID: $IGW_ID"
+echo "IGW ID: $IGW_ID"
+# Attach to VPC
+# Attach to VPCinternet-gateway --vpc-id $VPC_ID --internet-gateway-id $IGW_ID
+aws ec2 attach-internet-gateway --vpc-id $VPC_ID --internet-gateway-id $IGW_ID
+
+#Output: 
+IGW ID: igw-0eb1f3ccae32b0655
